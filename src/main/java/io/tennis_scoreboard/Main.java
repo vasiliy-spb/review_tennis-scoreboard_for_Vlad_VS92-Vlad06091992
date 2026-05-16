@@ -1,5 +1,8 @@
 package io.tennis_scoreboard;
 
+// В веб-приложении класс Main с методом public static void main(String[] args) не является точкой входа в приложение,
+    // а также не выполняет никакой полезной работы, поэтому его нужно удалить
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {

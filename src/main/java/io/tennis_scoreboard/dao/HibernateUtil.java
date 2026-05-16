@@ -4,6 +4,24 @@ import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
 public class HibernateUtil {
+
+    // Более уместным было бы разместить класс в пакете 'util'.
+
+    // TODO: В текущей реализации отсутствует метод для закрытия `SessionFactory` при остановке приложения.
+        // `SessionFactory` владеет важными ресурсами, включая пул соединений с базой данных.
+        // Если эти ресурсы не освободить корректно, это может привести к утечкам памяти и проблемам с подключением к БД,
+        // особенно в окружениях, которые не управляют жизненным циклом приложения автоматически.
+        //
+        // Стоит добавить статический метод `shutdown()` (покажу в примере к следующему пункту),
+        // который будет закрывать `SessionFactory` и вызывать его при завершении работы приложения (например, в `contextDestroyed` для `ServletContextListener`).
+        // Такой подход гарантирует, что все ресурсы, удерживаемые Hibernate, будут освобождены при остановке приложения
+        // и предотвращает потенциальные утечки и ошибки, связанные с "висячими" соединениями.
+
+    // TODO: Если configuration.buildSessionFactory() выбросит исключение (например, база данных недоступна при старте приложения),
+        // оно будет перехвачено, e.printStackTrace() выведет его в консоль, а sessionFactory останется null.
+        // Приложение продолжит работать и любая попытка вызвать getSessionFactory() приведёт к NullPointerException
+        // в совершенно другой части кода, далеко от первопричины. Диагностировать такую проблему крайне сложно.
+
     private static SessionFactory sessionFactory = null;
 
     static {
@@ -35,6 +53,7 @@ public class HibernateUtil {
             if (dbDdlAuto != null) {
                 configuration.setProperty("hibernate.hbm2ddl.auto", dbDdlAuto);
             } else {
+                // По ТЗ должно быть create или create-drop
                 configuration.setProperty("hibernate.hbm2ddl.auto", "update");
             }
             configuration.addAnnotatedClass(Match.class);
@@ -42,6 +61,8 @@ public class HibernateUtil {
 
             sessionFactory = configuration.buildSessionFactory();
         } catch (Exception e) {
+
+            // Лучше логировать исключение, а не выводить весть stack trace
             e.printStackTrace();
         }
     }

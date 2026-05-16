@@ -4,6 +4,11 @@ import java.util.Objects;
 import java.util.UUID;
 
 public class MatchViewData {
+
+    // Более уместным было бы разместить класс в пакете 'dto'.
+
+    // Для DTO было бы удачным решением использовать record вместо обычного класса.
+
     private UUID matchId;
     private Boolean isTaiBreak = false;
     private Boolean isFinished = false;
@@ -17,6 +22,7 @@ public class MatchViewData {
     private Integer playerSecondGame;
     private Integer playerSecondSet;
 
+    // Этот конструктор нигде не используется — можно его удалить.
     public MatchViewData(UUID matchId) {
         this.matchId = matchId;
     }
@@ -36,6 +42,8 @@ public class MatchViewData {
         this.isFinished = isFinished;
     }
 
+    // Логика преобразования счёта в то, как он отображается не должна находиться в DTO (чем по сути является этот класс).
+        // Более уместно было бы разместить её в маппере.
     public String getPlayerPointView(String player) {
         String result = "";
 
@@ -60,6 +68,8 @@ public class MatchViewData {
                 result = "40";
                 break;
             default:
+
+                // Смешение языков: игрок с преимуществом ("Лидер") — на русском, а счёт ровно ("Deuce") — на английском. Стоит использовать один язык.
                 if (playerPoint > otherPlayerPoint) {
                     result = "Лидер";
                 }
@@ -121,6 +131,8 @@ public class MatchViewData {
     }
 
 
+    // Объект MatchViewData всегда создаётся в одном месте и со всеми полями — избыточно для этого использовать паттерн Строитель.
+        // Можно просто использовать конструктор.
     public static class Builder {
         UUID matchId;
         String winner;

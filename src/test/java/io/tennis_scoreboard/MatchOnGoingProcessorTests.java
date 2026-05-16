@@ -12,6 +12,9 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MatchOnGoingProcessorTests {
+
+    // После проведение декомпозиции и рефакторинга доменных моделей, также следует изменить тесты для этой части логики.
+
     static class TestUtils {
         static public void updateMatchProgressTestMethod(
                 MatchOnGoingProcessor matchOnGoingProcessor,
@@ -127,6 +130,7 @@ class MatchOnGoingProcessorTests {
     }
 
 
+    // Этот тест падает на первой проверке
     @Test
     void winSecondPlayerInGame() {
         MatchData matchData = matchOnGoingProcessor.getMatchData(matchIds[0]);

@@ -1,3 +1,16 @@
+// Как и из кода, комментарии из файлов конфигурации стоит удалять перед коммитом.
+
+// Блок war указан дважды — один стоит удалить.
+
+// Зависимость implementation('org.postgresql:postgresql:42.7.7') объявлена дважды — одно из объявлений стоит удалить.
+
+// Зависимости `jakarta.servlet:jakarta.servlet-api` и `jakarta.servlet.jsp:jakarta.servlet.jsp-api` объявлены как `implementation`.
+    // `implementation` означает, что эти библиотеки будут упакованы внутрь финального `.war` файла. Однако, эти API уже предоставляются самим сервером (Tomcat).
+    // Это может приводить к двум проблемам:
+    //   - Неоправданному увеличению .war файла.
+    //   - Могут возникнуть конфликты версий между библиотеками в .war файле и теми, что уже есть в Tomcat.
+    // Можно изменить область видимости на `compileOnly`.
+
 plugins {
     id 'java'
     id 'war'
@@ -43,6 +56,9 @@ dependencies {
     implementation("jakarta.persistence:jakarta.persistence-api:3.1.0")
     // Source: https://mvnrepository.com/artifact/org.postgresql/postgresql
     implementation("org.postgresql:postgresql:42.7.7")
+
+    // Зависимость добавлена для работы демонстрации из пакета 'src/main/java/io/tennis_scoreboard/demo'
+    runtimeOnly("com.h2database:h2:2.2.224")
 }
 
 test {
